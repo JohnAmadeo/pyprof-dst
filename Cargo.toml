@@ -1,0 +1,14 @@
+[package]
+name = "pyprof"
+version = "0.1.0"
+edition = "2021"
+authors = ["Rust Migration Team"]
+description = "High-performance system profiling library for CPU, memory, and GPU metrics"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# System metrics library - chosen for cross-platform compatibility and API similarity to psutil
+# sysinfo provides high-level abstractions for process and system information
+# Using 0.28.x with minimal features for compatibility with Rust 1.75.0
+# Disabling multithread to avoid rayon dependency issues
+sysinfo = { version = "0.28", default-features = false }
